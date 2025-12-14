@@ -1,0 +1,11 @@
+{
+  "instanceName": "xn9g-tt4h-4ei5",
+  "workspaceId": 1,
+  "branch": "v1",
+  "paths": {
+    "functions": "functions",
+    "tables": "tables",
+    "apis": "apis",
+    "tasks": "tasks"
+  }
+}

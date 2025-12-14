@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habit Tracker - Build Better Habits</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🎯</span>
+                    <h1>Habit Tracker</h1>
+                </div>
+                <div class="header-actions">
+                    <button id="userMenu" class="user-menu-btn">
+                        <span class="avatar">👤</span>
+                        <span class="username">User</span>
+                    </button>
+                    <button id="logoutBtn" class="logout-btn" style="display: none;">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <!-- Auth Section (shown when not logged in) -->
+            <div id="authSection" class="auth-section">
+                <div class="auth-container">
+                    <div class="auth-card">
+                        <h2>Welcome to Habit Tracker</h2>
+                        <p>Build better habits with accountability partners</p>
+                        
+                        <form id="loginForm" class="auth-form">
+                            <h3>Login</h3>
+                            <input type="email" id="loginEmail" name="loginEmail" placeholder="Email" required>
+                            <input type="password" id="loginPassword" name="loginPassword" placeholder="Password" required>
+                            <button type="submit" id="loginBtn" class="btn-primary">Login</button>
+                            <button id="toggleSignup" class="btn-link" type="button">Don't have an account? Sign up</button>
+                        </form>
+
+                        <form id="signupForm" class="auth-form" style="display: none;">
+                            <h3>Create Account</h3>
+                            <input type="text" id="signupName" name="signupName" placeholder="Full Name" required>
+                            <input type="email" id="signupEmail" name="signupEmail" placeholder="Email" required>
+                            <input type="password" id="signupPassword" name="signupPassword" placeholder="Password" required>
+                            <input type="password" id="signupPassword2" name="signupPassword2" placeholder="Confirm Password" required>
+                            <button type="submit" id="signupBtn" class="btn-primary">Sign Up</button>
+                            <button id="toggleLogin" class="btn-link" type="button">Already have an account? Login</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- App Section (shown when logged in) -->
+            <div id="appSection" class="app-section" style="display: none;">
+                <!-- Navigation Tabs -->
+                <nav class="app-nav">
+                    <button class="nav-tab active" data-tab="dashboard">
+                        <span class="tab-icon">📅</span>
+                        <span>Today</span>
+                    </button>
+                    <button class="nav-tab" data-tab="statistics">
+                        <span class="tab-icon">📊</span>
+                        <span>Statistics</span>
+                    </button>
+                    <button class="nav-tab" data-tab="partners">
+                        <span class="tab-icon">👥</span>
+                        <span>Partners</span>
+                    </button>
+                    <button class="nav-tab" data-tab="achievements">
+                        <span class="tab-icon">🏆</span>
+                        <span>Achievements</span>
+                    </button>
+                </nav>
+
+                <!-- Dashboard Tab -->
+                <section id="dashboard" class="tab-content active">
+                    <div class="dashboard-container">
+                        <!-- Overview Stats -->
+                        <div class="overview-stats">
+                            <div class="stat-card">
+                                <div class="stat-icon">✅</div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="completedToday" data-stat="completed">0</div>
+                                    <div class="stat-label">Completed Today</div>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">📈</div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="totalHabits" data-stat="total">0</div>
+                                    <div class="stat-label">Total Habits</div>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">🔥</div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="avgCompletion" data-stat="rate">0%</div>
+                                    <div class="stat-label">Success Rate</div>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">⭐</div>
+                                <div class="stat-content">
+                                    <div class="stat-value" id="activeCount" data-stat="active">0</div>
+                                    <div class="stat-label">Active Today</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Celebration Message -->
+                        <div id="celebrationMessage" class="celebration-message" style="display: none;">
+                            <div class="celebration-content">
+                                <span class="celebration-emoji">🎉</span>
+                                <span class="celebration-text">Amazing! You've completed all today's habits!</span>
+                            </div>
+                        </div>
+
+                        <!-- Today's Habits -->
+                        <div class="habits-section">
+                            <div class="section-header">
+                                <h2>Today's Habits</h2>
+                                <button id="addHabitBtn" class="btn-primary btn-sm">+ Add Habit</button>
+                            </div>
+                            <div id="habitsContainer" class="habits-grid">
+                                <!-- Habits will be rendered here -->
+                            </div>
+                            <div id="emptyState" class="empty-state" style="display: none;">
+                                <div class="empty-icon">🌱</div>
+                                <p>No habits yet. Create one to get started!</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Statistics Tab -->
+                <section id="statistics" class="tab-content">
+                    <div class="statistics-container">
+                        <div class="section-header">
+                            <h2>Habit Statistics</h2>
+                        </div>
+                        <div id="statisticsGrid" class="statistics-grid">
+                            <!-- Statistics cards will be rendered here -->
+                        </div>
+                        <div id="statsEmptyState" class="empty-state" style="display: none;">
+                            <div class="empty-icon">📊</div>
+                            <p>No statistics available. Create and log habits to see stats!</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Partners Tab -->
+                <section id="partners" class="tab-content">
+                    <div class="partners-container">
+                        <div class="section-header">
+                            <h2>Accountability Partners</h2>
+                            <button id="invitePartnerBtn" class="btn-primary btn-sm">+ Invite Partner</button>
+                        </div>
+                        <div id="partnersGrid" class="partners-grid">
+                            <!-- Partners will be rendered here -->
+                        </div>
+                        <div id="partnersEmptyState" class="empty-state" style="display: none;">
+                            <div class="empty-icon">👥</div>
+                            <p>No partners yet. Invite someone to stay accountable together!</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Achievements Tab -->
+                <section id="achievements" class="tab-content">
+                    <div class="achievements-container">
+                        <div class="section-header">
+                            <h2>Achievements</h2>
+                        </div>
+                        <div id="achievementsGrid" class="achievements-grid">
+                            <!-- Achievements will be rendered here -->
+                        </div>
+                        <div id="achievementsEmptyState" class="empty-state" style="display: none;">
+                            <div class="empty-icon">🏆</div>
+                            <p>Keep building streaks to unlock achievements!</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Habit Modal -->
+    <div id="habitModal" class="modal" style="display: none;">
+        <div class="modal-content">
+                <div class="modal-header">
+                <h2 id="modalTitle">Add New Habit</h2>
+                <button id="habitModalClose" class="modal-close" onclick="closeHabitModal()">&times;</button>
+            </div>
+            <form id="habitForm" class="habit-form">
+                <div class="form-group">
+                    <label for="habitName">Habit Name *</label>
+                    <input type="text" id="habitName" required placeholder="e.g., Morning Meditation">
+                </div>
+
+                <div class="form-group">
+                    <label for="habitDescription">Description</label>
+                    <textarea id="habitDescription" placeholder="Why is this habit important to you?"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="habitCategory">Category *</label>
+                        <select id="habitCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="health">🏥 Health</option>
+                            <option value="fitness">💪 Fitness</option>
+                            <option value="mindfulness">🧘 Mindfulness</option>
+                            <option value="learning">📚 Learning</option>
+                            <option value="productivity">⚙️ Productivity</option>
+                            <option value="social">🤝 Social</option>
+                            <option value="other">✨ Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="habitColor">Color</label>
+                        <input type="color" id="habitColor" value="#9333ea">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Target Days *</label>
+                    <div class="days-selector">
+                        <button type="button" class="day-btn" data-day="0">Sun</button>
+                        <button type="button" class="day-btn" data-day="1">Mon</button>
+                        <button type="button" class="day-btn" data-day="2">Tue</button>
+                        <button type="button" class="day-btn" data-day="3">Wed</button>
+                        <button type="button" class="day-btn" data-day="4">Thu</button>
+                        <button type="button" class="day-btn" data-day="5">Fri</button>
+                        <button type="button" class="day-btn" data-day="6">Sat</button>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reminderTime">Reminder Time</label>
+                        <input type="time" id="reminderTime">
+                    </div>
+
+                    <div class="form-group checkbox">
+                        <label for="habitPublic">
+                            <input type="checkbox" id="habitPublic">
+                            <span>Share with Partners</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeHabitModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Habit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Habit Details Modal -->
+    <div id="habitDetailsModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="detailsTitle">Habit Details</h2>
+                <button id="habitDetailsModalClose" class="modal-close" onclick="closeHabitDetailsModal()">&times;</button>
+            </div>
+            <div id="habitDetailsContent" class="habit-details-content">
+                <!-- Details will be rendered here -->
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" onclick="closeHabitDetailsModal()">Close</button>
+                <button id="editHabitBtn" type="button" class="btn-primary">Edit</button>
+                <button id="deleteHabitBtn" type="button" class="btn-danger">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Invite Partner Modal -->
+    <div id="invitePartnerModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Invite Partner</h2>
+                <button id="invitePartnerModalClose" class="modal-close" onclick="closeInvitePartnerModal()">&times;</button>
+            </div>
+            <form id="invitePartnerForm" class="invite-form">
+                <div class="form-group">
+                    <label for="partnerEmail">Partner Email *</label>
+                    <input type="email" id="partnerEmail" required placeholder="Enter partner's email">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeInvitePartnerModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Send Invite</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Encouragement Modal -->
+    <div id="encouragementModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Send Encouragement</h2>
+                <button id="encouragementModalClose" class="modal-close" onclick="closeEncouragementModal()">&times;</button>
+            </div>
+            <form id="encouragementForm" class="encouragement-form">
+                <input type="hidden" id="encouragementPartnerId">
+                <div class="form-group">
+                    <label for="encouragementMessage">Message *</label>
+                    <textarea id="encouragementMessage" required placeholder="Write an encouraging message..." rows="4"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeEncouragementModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Send</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal" style="display: none;">
+        <div class="modal-content modal-confirm">
+            <div class="modal-header">
+                <h2 id="confirmTitle">Confirm Action</h2>
+                <button class="modal-close" onclick="closeConfirmModal()">&times;</button>
+            </div>
+            <p id="confirmMessage" class="confirm-message"></p>
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" onclick="closeConfirmModal()">Cancel</button>
+                <button id="confirmBtn" type="button" class="btn-danger">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
